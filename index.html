@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>MAT2411 Final Sınavı — 28 Aralık 2026 (Kitapçık B) | Birebir Çözümler</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #000000;
+      --muted: #444444;
+      --border: #000000;
+      --border-soft: #999999;
+      --ok: #1e6b43;
+      --err: #9b1b30;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      cursor: pointer;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 1.5px solid #000000;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px;
+      border: 1.5px solid #000000;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pill-ok {
+      font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0;
+      border: 1px solid #666666; padding: 1px 7px; color: #333333;
+    }
+    .brand-sub { margin: 2px 0 0; font-size: 12.5px; color: #444444; }
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-nav {
+      padding: 7px 14px; font-size: 13.5px; font-weight: 700;
+      border: 1px solid #000000; background: #ffffff; color: #000000;
+    }
+    .btn-nav.active { background: #000000; color: #ffffff; }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #000000;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Question Number Grid (1..20) */
+    .qnav-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .qnav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (max-width: 640px) {
+      .qnav-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .qnav-btn {
+      padding: 6px 0; font-size: 13.5px; font-weight: 700;
+      border: 1px solid #888888; background: #ffffff; color: #000000;
+      text-align: center;
+    }
+    .qnav-btn.done-ok { border-color: #1e6b43; color: #1e6b43; box-shadow: inset 0 -3px 0 #1e6b43; }
+    .qnav-btn.done-err { border-color: #9b1b30; color: #9b1b30; box-shadow: inset 0 -3px 0 #9b1b30; }
+    .qnav-btn.answered { border: 1.5px solid #000000; box-shadow: inset 0 -3px 0 #000000; }
+    .qnav-btn.current { background: #000000; color: #ffffff; border-color: #000000; }
+
+    /* Two-column workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .q-top {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+      padding-bottom: 10px; margin-bottom: 12px;
+      border-bottom: 1px solid #000000;
+    }
+    .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-num { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .badge-topic { font-size: 12px; border: 1px solid #666666; padding: 1px 8px; color: #333333; }
+    .btn-hint { padding: 4px 10px; font-size: 12.5px; font-weight: 700; }
+
+    .hint-box {
+      border-left: 3px solid #000000;
+      border-top: 1px solid #cccccc;
+      border-right: 1px solid #cccccc;
+      border-bottom: 1px solid #cccccc;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .q-prompt {
+      font-size: 16.5px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .eq-block {
+      display: block;
+      text-align: center;
+      margin: 10px 0;
+      font-size: 17px;
+    }
+    .math { font-family: "Times New Roman", Times, Georgia, serif; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac-num { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+    .frac-den { padding: 1px 4px 0; }
+    .hl-ok { color: #1e6b43; font-weight: 700; }
+    .hl-key { font-weight: 700; text-decoration: underline; }
+
+    /* Options */
+    .options-hint {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      font-size: 12px; color: #444444; margin-bottom: 8px;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-row {
+      display: flex; align-items: stretch;
+      border: 1px solid #000000;
+      background: #ffffff;
+    }
+    .opt-row.opt-eliminated { opacity: 0.42; }
+    .opt-row.opt-eliminated .opt-text { text-decoration: line-through; }
+    .opt-row.opt-correct { border: 2px solid #1e6b43; }
+    .opt-row.opt-wrong { border: 2px solid #9b1b30; }
+    .opt-row.opt-muted { opacity: 0.55; }
+    .opt-row.opt-exam-selected { border: 2px solid #000000; }
+
+    .opt-main {
+      flex: 1; border: none; background: transparent; text-align: left;
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+      font-size: 15.5px; line-height: 1.45;
+    }
+    .opt-letter {
+      width: 26px; height: 26px; flex-shrink: 0;
+      border: 1px solid #000000;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+    }
+    .opt-letter.ok { background: #1e6b43; border-color: #1e6b43; color: #ffffff; }
+    .opt-letter.err { background: #9b1b30; border-color: #9b1b30; color: #ffffff; }
+    .opt-letter.exam-sel { background: #000000; border-color: #000000; color: #ffffff; }
+    .btn-elim {
+      border: none; border-left: 1px solid #cccccc;
+      padding: 0 11px; font-size: 12px; color: #444444; background: #ffffff;
+    }
+
+    .feedback {
+      margin-top: 12px; padding: 9px 12px; font-size: 14px; font-weight: 700;
+      border: 1px solid #000000;
+    }
+    .feedback-ok { border-color: #1e6b43; color: #1e6b43; }
+    .feedback-err { border-color: #9b1b30; color: #9b1b30; }
+
+    .actions-row {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid #000000;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .actions-left { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 8px 16px; font-size: 14px; font-weight: 700;
+      background: #000000; color: #ffffff; border: 1px solid #000000;
+    }
+    .btn-sec {
+      padding: 8px 13px; font-size: 13.5px; font-weight: 700;
+      background: #ffffff; color: #000000; border: 1px solid #000000;
+    }
+
+    /* Step Board */
+    .board-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 8px; margin-bottom: 10px;
+      border-bottom: 1px solid #000000;
+    }
+    .board-title { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .step-counter { font-size: 12.5px; color: #444444; }
+    .steps-empty { font-size: 14px; color: #555555; font-style: italic; text-align: center; padding: 18px 8px; margin: 0; }
+    .step-card {
+      border-bottom: 1px solid #cccccc;
+      padding: 9px 2px;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .step-card:last-child { border-bottom: none; }
+    .step-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #333333; margin-bottom: 2px; }
+
+    /* Scratchpad */
+    .pad-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .pad-tools { display: flex; align-items: center; gap: 6px; }
+    .pad-color { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #000000; padding: 0; }
+    .pad-color.selected { outline: 2px solid #000000; outline-offset: 2px; }
+    .pad-btn { padding: 3px 9px; font-size: 12px; font-weight: 700; }
+    .pad-btn.active { background: #000000; color: #ffffff; }
+    .canvas-wrap {
+      border: 1px solid #000000;
+      height: 190px;
+      background-color: #ffffff;
+      background-image: linear-gradient(#eeeeee 1px, transparent 1px), linear-gradient(90deg, #eeeeee 1px, transparent 1px);
+      background-size: 18px 18px;
+      touch-action: none;
+    }
+    #scratchpad { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+    /* Pure Exam-Only Mode */
+    body.exam-only-mode header.topbar,
+    body.exam-only-mode #practiceNavCard,
+    body.exam-only-mode .right-col,
+    body.exam-only-mode .q-top,
+    body.exam-only-mode #hintBox,
+    body.exam-only-mode #feedbackBanner,
+    body.exam-only-mode .options-hint,
+    body.exam-only-mode #practiceActionsRow {
+      display: none !important;
+    }
+    body.exam-only-mode main.container { max-width: 840px; padding-top: 18px; }
+    body.exam-only-mode .workspace { grid-template-columns: 1fr; }
+
+    .exam-sheet-header {
+      border: 1.5px solid #000000;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    .exam-sheet-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #000000;
+    }
+    .exam-timer {
+      font-size: 15px; font-weight: 700; border: 1.5px solid #000000;
+      padding: 4px 10px; font-variant-numeric: tabular-nums;
+    }
+    .exam-q-num {
+      font-size: 15px; font-weight: 700;
+      display: flex; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 12px;
+      border-bottom: 1px solid #cccccc;
+    }
+
+    /* Answer Key Table (YTU line-only academic table) */
+    .key-table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+      border-top: 1.5px solid #000000; border-bottom: 1.5px solid #000000;
+    }
+    .key-table th {
+      text-align: left; padding: 8px 10px; font-weight: 700;
+      border-bottom: 1px solid #000000; background: #ffffff;
+    }
+    .key-table td {
+      padding: 7px 10px; border-bottom: 1px solid #dddddd; vertical-align: middle;
+    }
+    .key-table tr:last-child td { border-bottom: none; }
+
+    /* Exam Summary & Review */
+    .summary-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; padding-bottom: 14px;
+      border-bottom: 1.5px solid #000000; margin-bottom: 16px;
+    }
+    .pass-badge {
+      display: inline-block; margin-top: 6px; padding: 3px 10px;
+      font-size: 13px; font-weight: 700; border: 1.5px solid #000000;
+    }
+    .pass-yes { border-color: #1e6b43; color: #1e6b43; }
+    .pass-no { border-color: #9b1b30; color: #9b1b30; }
+    .rev-card {
+      border: 1px solid #000000; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .rev-card.rev-ok { border-left: 4px solid #1e6b43; }
+    .rev-card.rev-err { border-left: 4px solid #9b1b30; }
+    .rev-card.rev-blank { border-left: 4px solid #666666; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #ffffff; border: 1.5px solid #000000;
+      max-width: 440px; width: 100%; padding: 18px 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">2411</div>
+        <div>
+          <h1 class="brand-title">
+            MAT2411 Final — 28 Aralık 2026 (Kitapçık B)
+            <span class="pill-ok">Çevrimdışı &bull; Birebir 20 Soru</span>
+          </h1>
+          <p class="brand-sub">YTÜ Matematik Bölümü &bull; 5 şıklı (a–e) birebir sorular &bull; Adım adım çözümler ve cevap anahtarı</p>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button id="btnModeStudy" class="btn-nav active" type="button">Soru &amp; Çözüm (1–20)</button>
+        <button id="btnModeExam" class="btn-nav" type="button">Sadece Sınav (90 dk)</button>
+        <button id="btnModeKey" class="btn-nav" type="button">Cevap Anahtarı</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pure Exam Header (visible only in Exam-Only mode) -->
+    <section id="examSheetHeader" class="exam-sheet-header hidden">
+      <div class="exam-sheet-top">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:700;text-transform:uppercase;">YTÜ — MAT2411 Diferansiyel Denklemler Final Sınavı (28 Aralık 2026, Kitapçık B)</h2>
+          <p style="margin:2px 0 0;font-size:12.5px;color:#444444;">20 Soru &bull; 90 Dakika &bull; Her soru 5 puan &bull; Çözümler sınav bitiminde açılır</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="examAnsweredPill" style="font-size:13px;font-weight:700;border:1px solid #000000;padding:4px 10px;">İşaretlenen: 0 / 20</span>
+          <span id="examTimer" class="exam-timer">90:00</span>
+          <button id="btnFinishExamTop" class="btn-primary" type="button">Sınavı Bitir</button>
+          <button id="btnExitExam" class="btn-sec" type="button">Çık</button>
+        </div>
+      </div>
+      <div id="examNavGrid" class="qnav-grid" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- Study Mode Question Navigator -->
+    <section id="practiceNavCard" class="card">
+      <div class="qnav-head">
+        <strong>Kitapçık B Soruları (1–20)</strong>
+        <span id="studyStats" style="color:#444444;">Çözülen: 0 / 20 &bull; Doğru: 0 &bull; Yanlış: 0</span>
+      </div>
+      <div id="studyNavGrid" class="qnav-grid"></div>
+    </section>
+
+    <!-- Answer Key View -->
+    <section id="answerKeyView" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:700;">28 Aralık 2026 MAT2411 Final — Cevap Anahtarı (Kitapçık B)</h2>
+          <p style="margin:3px 0 0;font-size:13px;color:#444444;">Herhangi bir sorunun adım adım çözümünü açmak için "Çözüme Git" butonuna tıkla.</p>
+        </div>
+        <button id="btnBackFromKey" class="btn-sec" type="button">Sorulara Dön</button>
+      </div>
+      <table class="key-table">
+        <thead>
+          <tr>
+            <th style="width:60px;">Soru</th>
+            <th>Konu</th>
+            <th style="width:70px;">Cevap</th>
+            <th>Doğru İfade</th>
+            <th style="width:105px;">İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="answerKeyBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Exam Summary View -->
+    <section id="examSummaryView" class="card hidden">
+      <div class="summary-head">
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#444444;">28 Aralık 2026 Kitapçık B — Değerlendirme</div>
+          <h2 style="margin:4px 0 0;font-size:26px;font-weight:700;">Puanın: <span id="examScoreVal">0</span> / 100</h2>
+          <div id="examScoreDetail" style="font-size:14px;margin-top:4px;"></div>
+          <span id="examPassBadge" class="pass-badge"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnSummaryToStudy" class="btn-sec" type="button">Soru &amp; Çözümlere Dön</button>
+          <button id="btnSummaryRetry" class="btn-primary" type="button">Sınavı Tekrar Çöz</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;font-weight:700;">Soru Bazlı Kontrol ve Adım Adım Çözümler</h3>
+        <div style="display:flex;gap:6px;">
+          <button id="btnFilterWrong" class="btn-nav active" type="button">Yanlış &amp; Boşlar</button>
+          <button id="btnFilterAll" class="btn-nav" type="button">Tüm 20 Soru</button>
+        </div>
+      </div>
+      <div id="examReviewList"></div>
+    </section>
+
+    <!-- Main Workspace (Study + Exam) -->
+    <div id="workspace" class="workspace">
+      <section class="card">
+        <div class="q-top">
+          <div class="q-badges">
+            <span id="qNumBadge" class="badge-num">Soru 1 / 20</span>
+            <span id="qTopicBadge" class="badge-topic">Konu</span>
+          </div>
+          <button id="btnToggleHint" class="btn-hint" type="button">Eleme İpucu</button>
+        </div>
+
+        <div id="examQNumber" class="exam-q-num hidden">
+          <span>Soru 1 / 20</span>
+          <span style="font-weight:400;color:#444444;font-size:13px;">5 Puan</span>
+        </div>
+
+        <div id="hintBox" class="hint-box hidden"></div>
+        <div id="qPrompt" class="q-prompt"></div>
+
+        <div class="options-hint">
+          <span>Doğru şıkkı seçmek için tıkla</span>
+          <span>Yanlış şıkları çizmek için <strong>Ele ✕</strong> butonuna bas</span>
+        </div>
+        <div id="optionsContainer" class="options-list"></div>
+        <div id="feedbackBanner" class="feedback hidden"></div>
+
+        <div id="practiceActionsRow" class="actions-row">
+          <div class="actions-left">
+            <button id="btnRevealStep" class="btn-sec" type="button">Tahtada 1 Adım Aç</button>
+            <button id="btnRevealAll" class="btn-sec" type="button">Tüm Çözümü Aç</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="btnPrevStudy" class="btn-sec" type="button">&larr; Önceki</button>
+            <button id="btnNextStudy" class="btn-primary" type="button">Sonraki &rarr;</button>
+          </div>
+        </div>
+
+        <div id="examActionsRow" class="actions-row hidden">
+          <button id="btnExamPrev" class="btn-sec" type="button">&larr; Önceki Soru</button>
+          <button id="btnExamClear" class="btn-sec" type="button">Boş Bırak</button>
+          <button id="btnExamNext" class="btn-primary" type="button">Sonraki Soru &rarr;</button>
+        </div>
+      </section>
+
+      <section class="right-col">
+        <div class="card" style="margin-bottom:0;">
+          <div class="board-head">
+            <h2 class="board-title">Adım Adım Çözüm Tahtası</h2>
+            <span id="stepCounter" class="step-counter">0 / 0 adım</span>
+          </div>
+          <div id="stepsContainer"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="pad-head">
+            <h2 class="board-title">Karalama Tahtası (Paint)</h2>
+            <div class="pad-tools">
+              <button data-color="#000000" class="pad-color selected" style="background:#000000;" type="button" title="Siyah"></button>
+              <button data-color="#1e40af" class="pad-color" style="background:#1e40af;" type="button" title="Mavi"></button>
+              <button data-color="#9b1b30" class="pad-color" style="background:#9b1b30;" type="button" title="Kırmızı"></button>
+              <button id="btnPadEraser" class="pad-btn" type="button">Silgi</button>
+              <button id="btnPadClear" class="pad-btn" type="button">Temizle</button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="scratchpad"></canvas></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- In-page Exam Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="confirmTitle" style="margin:0 0 10px;font-size:17px;">Sınavı Bitir</h3>
+      <p id="confirmBody" style="margin:0 0 18px;font-size:14.5px;line-height:1.5;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="btnConfirmCancel" class="btn-sec" type="button">Sınava Dön</button>
+        <button id="btnConfirmOk" class="btn-primary" type="button">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const F = (n, d) => `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
+
+    // All 20 exact questions from MAT2411 Final Exam — December 28, 2026 (Booklet B), verified symbolically
+    const QUESTIONS = [
+      {
+        num: 1,
+        topic: 'Kuvvet Serisi (IVP)',
+        prompt: `<span class="eq-block">(1 &minus; x<sup>2</sup>)y'' &minus; xy' + 4y = 0, &nbsp;&nbsp; y(0) = 1, &nbsp;&nbsp; y'(0) = 0</span> başlangıç değer problemi <span class="math">x<sub>0</sub> = 0</span> civarında kuvvet serisi ile çözülmektedir. Çözüm aşağıdakilerden hangisidir?`,
+        options: [
+          'y = 1 + 2x<sup>2</sup>',
+          `y = 1 &minus; 2x<sup>2</sup> + ${F('2', '3')}x<sup>4</sup> &minus; &middot;&middot;&middot;`,
+          'y = 1 &minus; x<sup>2</sup>',
+          'y = 1 &minus; 2x<sup>2</sup>',
+          'y = 1 &minus; 2x<sup>2</sup> + x<sup>4</sup>'
+        ],
+        correct: 3,
+        hint: `Polinom çözümü! y(0)=1, y'(0)=0 → a₀=1, a₁=0. Reküransta n=2 koyunca (n² - 4) = 0 olduğu için a₄ = 0 olur ve seri y = 1 - 2x²'de biter! Ya da direkt şıkkı denklemde dene.`,
+        steps: [
+          `Başlangıç koşulları: <span class="math">a<sub>0</sub> = y(0) = 1</span> ve <span class="math">a<sub>1</sub> = y'(0) = 0</span>.`,
+          `<span class="math">y = &sum; a<sub>n</sub>x<sup>n</sup></span> yazılıp <span class="math">x<sup>n</sup></span> katsayısı sıfırlanırsa: <span class="math">(n+2)(n+1)a<sub>n+2</sub> &minus; n(n&minus;1)a<sub>n</sub> &minus; na<sub>n</sub> + 4a<sub>n</sub> = 0</span>.`,
+          `Düzenle: <span class="math">(n+2)(n+1)a<sub>n+2</sub> = (n<sup>2</sup> &minus; 4)a<sub>n</sub> &rArr; a<sub>n+2</sub> = ${F('n<sup>2</sup> &minus; 4', '(n+2)(n+1)')}a<sub>n</sub></span>.`,
+          `<span class="math">n = 0</span>: <span class="math">a<sub>2</sub> = ${F('&minus;4', '2')}a<sub>0</sub> = &minus;2</span>. <span class="math">n = 2</span>: <span class="math">a<sub>4</sub> = ${F('4 &minus; 4', '12')}a<sub>2</sub> = 0</span> (tüm devam terimleri 0!).`,
+          `Sonuç: <span class="hl-ok">y = 1 &minus; 2x<sup>2</sup></span> (Doğru şık: <strong>D</strong>).`
+        ]
+      },
+      {
+        num: 2,
+        topic: 'Euler-Cauchy (Karmaşık Kök)',
+        prompt: `Genel çözümü <span class="eq-block">y = x<sup>3</sup>[c<sub>1</sub> cos(2 ln x) + c<sub>2</sub> sin(2 ln x)], &nbsp;&nbsp; x &gt; 0</span> olan Cauchy&ndash;Euler diferansiyel denklemi aşağıdakilerden hangisidir?`,
+        options: [
+          `x<sup>2</sup>y'' &minus; 6xy' + 13y = 0`,
+          `x<sup>2</sup>y'' &minus; 5xy' + 13y = 0`,
+          `x<sup>2</sup>y'' &minus; 5xy' + 11y = 0`,
+          `x<sup>2</sup>y'' + 7xy' + 13y = 0`,
+          `x<sup>2</sup>y'' &minus; 5xy' + 5y = 0`
+        ],
+        correct: 1,
+        hint: `Kökler r = 3 ± 2i → (r - 3)² + 4 = r² - 6r + 13 = 0. Euler-Cauchy'de r(r-1) + ar + b = r² + (a-1)r + b olduğu için a - 1 = -6 ⇒ a = -5 (a şıkkı klasik -6 tuzağı!).`,
+        steps: [
+          `<span class="math">x<sup>3</sup>cos(2 ln x)</span> yapısından karakteristik kökler <span class="hl-key">r = 3 &plusmn; 2i</span>'dir.`,
+          `Karakteristik denklem: <span class="math">(r &minus; 3)<sup>2</sup> + 2<sup>2</sup> = r<sup>2</sup> &minus; 6r + 13 = 0</span>.`,
+          `Euler-Cauchy denklemi <span class="math">x<sup>2</sup>y'' + axy' + by = 0</span> için <span class="math">r(r&minus;1) + ar + b = r<sup>2</sup> + (a&minus;1)r + b</span> olur.`,
+          `Eşitle: <span class="math">a &minus; 1 = &minus;6 &rArr; a = &minus;5</span> ve <span class="math">b = 13</span>.`,
+          `Denklem: <span class="hl-ok">x<sup>2</sup>y'' &minus; 5xy' + 13y = 0</span> (Doğru şık: <strong>B</strong>).`
+        ]
+      },
+      {
+        num: 3,
+        topic: 'Parametrelerin Değişimi (Ters)',
+        prompt: `Sabit katsayılı <span class="eq-block">y'' + &alpha;y' + &beta;y = e<sup>x</sup> ln x, &nbsp;&nbsp; x &gt; 0</span> diferansiyel denklemini parametrelerin değişimi yöntemiyle çözerken kullanılan denklemlerden biri <span class="eq-block">C<sub>1</sub>'e<sup>x</sup> + C<sub>2</sub>'(1 + x)e<sup>x</sup> = e<sup>x</sup> ln x</span> olduğuna göre <span class="math">&alpha; + &beta;</span> değeri kaçtır?`,
+        options: ['&minus;2', '3', '&minus;3', '1', '&minus;1'],
+        correct: 4,
+        hint: `Verilen denklem 2. satırdır: C₁'y₁' + C₂'y₂' = F(x). Yani y₁' = eˣ ⇒ y₁ = eˣ ve y₂' = (1+x)eˣ ⇒ y₂ = xeˣ! Çift katlı kök r = 1, 1.`,
+        steps: [
+          `Parametrelerin değişimi 2. satırı <span class="math">C<sub>1</sub>'y<sub>1</sub>' + C<sub>2</sub>'y<sub>2</sub>' = F(x)</span> biçimindedir.`,
+          `<span class="math">y<sub>1</sub>' = e<sup>x</sup> &rArr; y<sub>1</sub> = e<sup>x</sup></span> ve <span class="math">y<sub>2</sub>' = (1 + x)e<sup>x</sup> &rArr; y<sub>2</sub> = xe<sup>x</sup></span>.`,
+          `Çözümler <span class="math">{e<sup>x</sup>, xe<sup>x</sup>}</span> olduğundan kökler <span class="hl-key">r<sub>1</sub> = r<sub>2</sub> = 1</span> (çift katlı!).`,
+          `Karakteristik denklem: <span class="math">(r &minus; 1)<sup>2</sup> = r<sup>2</sup> &minus; 2r + 1 = 0 &rArr; &alpha; = &minus;2, &beta; = 1</span>.`,
+          `Toplam: <span class="hl-ok">&alpha; + &beta; = &minus;2 + 1 = &minus;1</span> (Doğru şık: <strong>E</strong>).`
+        ]
+      },
+      {
+        num: 4,
+        topic: 'Denklem Sistemi (Yok Etme)',
+        prompt: `<span class="eq-block">dx/dt = tx + y + e<sup>&minus;t<sup>2</sup>/2</sup>, &nbsp;&nbsp;&nbsp; dy/dt = (3 &minus; t<sup>2</sup>)x &minus; ty</span> lineer diferansiyel denklem sisteminde yok etme yöntemiyle <span class="math">x(t)</span> için elde edilen diferansiyel denklem hakkında aşağıdakilerden hangisi <strong>yanlıştır</strong>?`,
+        options: [
+          'Homojen olmayan bir diferansiyel denklemdir.',
+          'Sabit katsayılı lineer bir diferansiyel denklemdir.',
+          'Mertebesi 2 ve derecesi 1\'dir.',
+          'Karakteristik denkleminin kökleri zıt işaretli iki farklı reel sayıdır.',
+          'x<sub>1</sub>(t) = e<sup>2t</sup> ve x<sub>2</sub>(t) = e<sup>&minus;2t</sup> fonksiyonları denklemin lineer bağımsız iki çözümüdür.'
+        ],
+        correct: 0,
+        hint: `1. denklemin türevini al ve y' ile y'yi yerine koy: -t·e^(-t²/2) ile +t·e^(-t²/2) birbirini tamamen sıfırlıyor! Denklem x'' - 4x = 0 (HOMOJEN!) çıkar.`,
+        steps: [
+          `1. denklemden <span class="math">y = x' &minus; tx &minus; e<sup>&minus;t<sup>2</sup>/2</sup></span> çek ve 1. denklemin türevini al: <span class="math">x'' = x + tx' + y' &minus; te<sup>&minus;t<sup>2</sup>/2</sup></span>.`,
+          `<span class="math">y' = (3 &minus; t<sup>2</sup>)x &minus; ty</span> ifadesini yerine yaz: <span class="math">x'' = x + tx' + (3 &minus; t<sup>2</sup>)x &minus; t(x' &minus; tx &minus; e<sup>&minus;t<sup>2</sup>/2</sup>) &minus; te<sup>&minus;t<sup>2</sup>/2</sup></span>.`,
+          `Parantezi aç: <span class="math">tx'</span>'ler, <span class="math">t<sup>2</sup>x</span>'ler ve <span class="math">te<sup>&minus;t<sup>2</sup>/2</sup></span>'ler <b>birbirini sıfırlar!</b>`,
+          `Kalan denklem: <span class="hl-key">x'' &minus; 4x = 0</span>. Bu denklem 2. mertebe, sabit katsayılı, kökleri ±2 ve <b>HOMOJENDİR</b>!`,
+          `Dolayısıyla "Homojen olmayan bir denklemdir" ifadesi <span class="hl-ok">YANLIŞTIR</span> (Doğru şık: <strong>A</strong>).`
+        ]
+      },
+      {
+        num: 5,
+        topic: 'İleri Laplace (Başlangıç Koşullu)',
+        prompt: `<span class="eq-block">y'' &minus; 2y' + 2y = e<sup>t</sup> sin t, &nbsp;&nbsp; y(0) = 1, &nbsp;&nbsp; y'(0) = 0</span> başlangıç değer problemine Laplace dönüşümü uygulandığında <span class="math">Y(s) = <i>L</i>{y(t)}</span> fonksiyonu aşağıdakilerden hangisidir?`,
+        options: [
+          `Y(s) = ${F('s<sup>3</sup> &minus; 4s<sup>2</sup> + 7s &minus; 5', '(s<sup>2</sup> &minus; 2s + 2)<sup>2</sup>')}`,
+          `Y(s) = ${F('s<sup>3</sup> &minus; 4s<sup>2</sup> + 6s &minus; 3', '(s<sup>2</sup> &minus; 2s + 2)<sup>2</sup>')}`,
+          `Y(s) = ${F('s<sup>3</sup> &minus; 2s<sup>2</sup> + s &minus; 1', '(s<sup>2</sup> + 1)(s<sup>2</sup> &minus; 2s + 2)')}`,
+          `Y(s) = ${F('s<sup>3</sup> &minus; 4s<sup>2</sup> + 6s &minus; 5', '(s<sup>2</sup> &minus; 2s + 2)<sup>2</sup>')}`,
+          `Y(s) = ${F('s<sup>3</sup> &minus; 2s<sup>2</sup> + 2s + 1', '(s<sup>2</sup> &minus; 2s + 2)<sup>2</sup>')}`
+        ],
+        correct: 1,
+        hint: `Sol taraf: (s²-2s+2)Y(s) - s + 2! Karşıya (s - 2) diye geçer! Payda eşitlerken (s-2)(s²-2s+2) + 1 = s³ - 4s² + 6s - 4 + 1 = s³ - 4s² + 6s - 3.`,
+        steps: [
+          `Sol tarafın Laplace'ı: <span class="math">[s<sup>2</sup>Y &minus; s(1) &minus; 0] &minus; 2[sY &minus; 1] + 2Y = (s<sup>2</sup> &minus; 2s + 2)Y(s) &minus; s + 2</span>.`,
+          `Sağ taraf: <span class="math"><i>L</i>{e<sup>t</sup>sin t} = ${F('1', '(s &minus; 1)<sup>2</sup> + 1')} = ${F('1', 's<sup>2</sup> &minus; 2s + 2')}</span>.`,
+          `<span class="math">&minus;s + 2</span>'yi karşıya <span class="hl-key">+(s &minus; 2)</span> olarak at: <span class="math">(s<sup>2</sup> &minus; 2s + 2)Y(s) = (s &minus; 2) + ${F('1', 's<sup>2</sup> &minus; 2s + 2')}</span>.`,
+          `Payda eşitle: <span class="math">(s &minus; 2)(s<sup>2</sup> &minus; 2s + 2) + 1 = (s<sup>3</sup> &minus; 4s<sup>2</sup> + 6s &minus; 4) + 1 = s<sup>3</sup> &minus; 4s<sup>2</sup> + 6s &minus; 3</span>.`,
+          `Sonuç: <span class="hl-ok">Y(s) = ${F('s<sup>3</sup> &minus; 4s<sup>2</sup> + 6s &minus; 3', '(s<sup>2</sup> &minus; 2s + 2)<sup>2</sup>')}</span> (Doğru şık: <strong>B</strong>).`
+        ]
+      },
+      {
+        num: 6,
+        topic: 'Parametrelerin Değişimi (C₁ Hesabı)',
+        prompt: `<span class="eq-block">y'' &minus; y = ${F('4e<sup>x</sup>', 'cos 2x')}</span> diferansiyel denkleminin parametrelerin değişimi yöntemiyle elde edilen genel çözümü <span class="math">y = C<sub>1</sub>(x)e<sup>x</sup> + C<sub>2</sub>(x)e<sup>&minus;x</sup></span> biçiminde ifade edilmektedir. <span class="math">C<sub>1</sub>(x)</span> fonksiyonu hangisidir?`,
+        options: [
+          `C<sub>1</sub>(x) = ${F('1', '2')} ln |sec 2x + tan 2x| + K`,
+          `C<sub>1</sub>(x) = ln |sec 2x &minus; tan 2x| + K`,
+          `C<sub>1</sub>(x) = 2 ln |sec 2x + tan 2x| + K`,
+          `C<sub>1</sub>(x) = ln |sec 2x + tan 2x| + K`,
+          `C<sub>1</sub>(x) = ${F('1', '2')} ln |sec 2x &minus; tan 2x| + K`
+        ],
+        correct: 3,
+        hint: `W = W(eˣ, e⁻ˣ) = -2. C₁' = -y₂·g/W = -e⁻ˣ·(4eˣ/cos 2x)/(-2) = 2 sec(2x). İntegralde u = 2x ⇒ du = 2 dx olduğundan başındaki 2 sadeleşir!`,
+        steps: [
+          `Wronskian: <span class="math">W = e<sup>x</sup>(&minus;e<sup>&minus;x</sup>) &minus; e<sup>&minus;x</sup>(e<sup>x</sup>) = &minus;2</span>.`,
+          `<span class="math">C<sub>1</sub>'(x) = ${F('&minus;y<sub>2</sub>·g(x)', 'W')} = ${F('&minus;e<sup>&minus;x</sup> · (4e<sup>x</sup> / cos 2x)', '&minus;2')} = ${F('2', 'cos 2x')} = 2 sec(2x)</span>.`,
+          `<span class="math">u = 2x &rArr; du = 2dx</span> dönüşümüyle integral al: <span class="math">&int; 2 sec(2x)dx = &int; sec(u)du = ln|sec u + tan u| + K</span>.`,
+          `Sonuç: <span class="hl-ok">C<sub>1</sub>(x) = ln |sec 2x + tan 2x| + K</span> (Doğru şık: <strong>D</strong>).`
+        ]
+      },
+      {
+        num: 7,
+        topic: 'Belirsiz Katsayılar (Çakışma)',
+        prompt: `<span class="eq-block">y''' + my'' + ny' + py = 3x<sup>2</sup> + 5e<sup>&minus;x</sup></span> sabit katsayılı diferansiyel denklemi belirsiz katsayılar yöntemiyle çözülürken önerilen özel çözüm <span class="eq-block">y<sub>p</sub> = x(ax<sup>2</sup> + bx + c) + dx<sup>2</sup>e<sup>&minus;x</sup></span> olduğuna göre <span class="math">m + n + p</span> değeri kaçtır?`,
+        options: ['0', '1', '3', '4', '2'],
+        correct: 2,
+        hint: `x(ax²+bx+c) → r = 0 (1 katlı kök); dx²e⁻ˣ → r = -1 (2 katlı kök). Karakteristik denklem: r(r+1)² = r³ + 2r² + r = 0!`,
+        steps: [
+          `<span class="math">x(ax<sup>2</sup> + bx + c)</span> önünde <b>x</b> var (polinom kökü 0) &rArr; <span class="hl-key">r<sub>1</sub> = 0</span> (1 katlı).`,
+          `<span class="math">dx<sup>2</sup>e<sup>&minus;x</sup></span> önünde <b>x<sup>2</sup></b> var &rArr; <span class="hl-key">r<sub>2</sub> = r<sub>3</sub> = &minus;1</span> (2 katlı).`,
+          `Karakteristik denklem: <span class="math">r(r + 1)<sup>2</sup> = r(r<sup>2</sup> + 2r + 1) = r<sup>3</sup> + 2r<sup>2</sup> + r + 0 = 0</span>.`,
+          `Katsayılar: <span class="math">m = 2, n = 1, p = 0</span> &rArr; <span class="hl-ok">m + n + p = 3</span> (Doğru şık: <strong>C</strong>).`
+        ]
+      },
+      {
+        num: 8,
+        topic: 'Euler-Cauchy (IVP)',
+        prompt: `<span class="eq-block">x<sup>2</sup>y'' + xy' + 9y = 0, &nbsp;&nbsp; y(1) = 0, &nbsp;&nbsp; y'(1) = 1</span> başlangıç değer probleminin özel çözümü aşağıdakilerden hangisidir?`,
+        options: [
+          `y = sin(3x)`,
+          `y = ${F('1', '3')} sin(3 ln x)`,
+          `y = 3 sin(3 ln x)`,
+          `y = ${F('x', '3')} sin(3 ln x)`,
+          `y = ${F('1', '3')} sin(3x)`
+        ],
+        correct: 1,
+        hint: `Euler-Cauchy olduğu için düz sin(3x) olan A ve E elenir! Kalanlarda x=1 için y'(1)=1 deneyin: (1/3)sin(3 ln x)'in türevi (1/3)·(3/x)cos(3 ln x) = cos(3 ln x)/x ⇒ y'(1) = 1!`,
+        steps: [
+          `Karakteristik denklem: <span class="math">r(r &minus; 1) + r + 9 = r<sup>2</sup> + 9 = 0 &rArr; r = &plusmn;3i</span>.`,
+          `Euler-Cauchy genel çözümü: <span class="math">y(x) = c<sub>1</sub>cos(3 ln x) + c<sub>2</sub>sin(3 ln x)</span>.`,
+          `<span class="math">y(1) = 0</span> koy (<span class="math">ln 1 = 0</span>): <span class="math">c<sub>1</sub>·1 + 0 = 0 &rArr; c<sub>1</sub> = 0</span>.`,
+          `<span class="math">y'(x) = ${F('3c<sub>2</sub>', 'x')}cos(3 ln x)</span> &rArr; <span class="math">y'(1) = 3c<sub>2</sub> = 1 &rArr; c<sub>2</sub> = ${F('1', '3')}</span>.`,
+          `Özel çözüm: <span class="hl-ok">y = ${F('1', '3')} sin(3 ln x)</span> (Doğru şık: <strong>B</strong>).`
+        ]
+      },
+      {
+        num: 9,
+        topic: 'Tam Denklem & İnt. Çarpanı',
+        prompt: `<span class="eq-block">[(3x<sup>2</sup> + 3)(y<sup>2</sup> + y) + x] dx + x(1 + x<sup>2</sup>)(2y + 1) dy = 0 &nbsp;&nbsp; (x &gt; 0)</span> tam olmayan diferansiyel denklemini tam yapan <span class="math">&mu;(x)</span> integrasyon çarpanı hangisidir?`,
+        options: [
+          `&mu;(x) = x<sup>2</sup>&radic;(1 + x<sup>2</sup>)`,
+          `&mu;(x) = ${F('&radic;(1 + x<sup>2</sup>)', 'x<sup>2</sup>')}`,
+          `&mu;(x) = ${F('x', '&radic;(1 + x<sup>2</sup>)')}`,
+          `&mu;(x) = ${F('x<sup>2</sup>', '&radic;(1 + x<sup>2</sup>)')}`,
+          `&mu;(x) = ${F('x<sup>2</sup>', '1 + x<sup>2</sup>')}`
+        ],
+        correct: 4,
+        hint: `P_y = 3(x²+1)(2y+1), Q_x = (1+3x²)(2y+1). Farkları P_y - Q_x = 2(2y+1)! Q'ya bölünce (2y+1) sadeleşir ve 2 / [x(1+x²)] = 2/x - 2x/(1+x²) kalır.`,
+        steps: [
+          `<span class="math">P<sub>y</sub> = (3x<sup>2</sup> + 3)(2y + 1)</span> ve <span class="math">Q<sub>x</sub> = (1 + 3x<sup>2</sup>)(2y + 1)</span>.`,
+          `Fark: <span class="math">P<sub>y</sub> &minus; Q<sub>x</sub> = [(3x<sup>2</sup> + 3) &minus; (3x<sup>2</sup> + 1)](2y + 1) = 2(2y + 1)</span>.`,
+          `<span class="math">Q</span>'ya böl: <span class="math">${F('P<sub>y</sub> &minus; Q<sub>x</sub>', 'Q')} = ${F('2(2y + 1)', 'x(1 + x<sup>2</sup>)(2y + 1)')} = ${F('2', 'x(1 + x<sup>2</sup>)')} = ${F('2', 'x')} &minus; ${F('2x', '1 + x<sup>2</sup>')}</span>.`,
+          `İntegral al: <span class="math">&int; (${F('2', 'x')} &minus; ${F('2x', '1 + x<sup>2</sup>')})dx = 2 ln x &minus; ln(1 + x<sup>2</sup>) = ln(${F('x<sup>2</sup>', '1 + x<sup>2</sup>')})</span>.`,
+          `<span class="math">e</span> üzerine yaz: <span class="hl-ok">&mu;(x) = ${F('x<sup>2</sup>', '1 + x<sup>2</sup>')}</span> (Doğru şık: <strong>E</strong>).`
+        ]
+      },
+      {
+        num: 10,
+        topic: 'D Operatörlü Sistem (Homojenlik)',
+        prompt: `<span class="eq-block">(D &minus; 1)x + 2Dy = h<sub>1</sub>(t), &nbsp;&nbsp;&nbsp; x + (D + 1)y = h<sub>2</sub>(t)</span> sisteminde <span class="math">x(t)</span> için elde edilecek sabit katsayılı lineer diferansiyel denklemin <strong>homojen</strong> olması için <span class="math">h<sub>1</sub>(t)</span> ve <span class="math">h<sub>2</sub>(t)</span> arasındaki bağıntı ne olmalıdır?`,
+        options: [
+          `h<sub>1</sub>' + h<sub>1</sub> = h<sub>2</sub>'`,
+          `h<sub>1</sub>' &minus; h<sub>1</sub> = 2h<sub>2</sub>'`,
+          `h<sub>1</sub>' + h<sub>1</sub> = 2h<sub>2</sub>'`,
+          `h<sub>1</sub>' = 2h<sub>2</sub>'`,
+          `h<sub>1</sub>' + h<sub>1</sub> = 2h<sub>2</sub>`
+        ],
+        correct: 2,
+        hint: `y'yi yok etmek için 1. denkleme (D+1), 2. denkleme 2D uygula ve çıkar: sağ taraf (D+1)h₁ - 2Dh₂ = h₁' + h₁ - 2h₂' = 0!`,
+        steps: [
+          `1. denkleme <span class="math">(D + 1)</span> uygula: sağ taraf <span class="math">(D + 1)h<sub>1</sub> = h<sub>1</sub>' + h<sub>1</sub></span> olur.`,
+          `2. denkleme <span class="math">2D</span> uygula: sağ taraf <span class="math">2Dh<sub>2</sub> = 2h<sub>2</sub>'</span> olur.`,
+          `İki denklemi çıkarınca <span class="math">y</span> yok olur; <span class="math">x(t)</span>'nin homojen olması için sağ taraf sıfırlanmalıdır:`,
+          `<span class="math">h<sub>1</sub>' + h<sub>1</sub> &minus; 2h<sub>2</sub>' = 0 &rArr; </span><span class="hl-ok">h<sub>1</sub>' + h<sub>1</sub> = 2h<sub>2</sub>'</span> (Doğru şık: <strong>C</strong>).`
+        ]
+      },
+      {
+        num: 11,
+        topic: 'Eğri Ailesinden Diferansiyel Denklem',
+        prompt: `<span class="eq-block">y = arctan x + c&radic;(1 + x<sup>2</sup>)</span> eğri ailesine karşılık gelen diferansiyel denklem aşağıdakilerden hangisidir?`,
+        options: [
+          `(1 + x<sup>2</sup>)y' = 1 + xy + x arctan x`,
+          `(1 + x<sup>2</sup>)y' = 1 + xy &minus; x arctan x`,
+          `(1 + x<sup>2</sup>)y' = x + xy &minus; arctan x`,
+          `(1 + x<sup>2</sup>)y' = 1 + 2xy &minus; 2x arctan x`,
+          `(1 + x<sup>2</sup>)y' = 1 &minus; xy + x arctan x`
+        ],
+        correct: 1,
+        hint: `Türev al: y' = 1/(1+x²) + c·x/√(1+x²). Ana denklemden c = (y - arctan x)/√(1+x²) çekip yerine koy, her yeri (1+x²) ile çarp!`,
+        steps: [
+          `Ana denklemden <span class="math">c</span> sabitini çek: <span class="math">c = ${F('y &minus; arctan x', '&radic;(1 + x<sup>2</sup>)')}</span>.`,
+          `İki tarafın türevini al: <span class="math">y' = ${F('1', '1 + x<sup>2</sup>')} + c · ${F('x', '&radic;(1 + x<sup>2</sup>)')}</span>.`,
+          `<span class="math">c</span>'yi yerine yaz: <span class="math">y' = ${F('1', '1 + x<sup>2</sup>')} + ${F('x(y &minus; arctan x)', '1 + x<sup>2</sup>')}</span>.`,
+          `İki tarafı <span class="math">(1 + x<sup>2</sup>)</span> ile çarp: <span class="hl-ok">(1 + x<sup>2</sup>)y' = 1 + xy &minus; x arctan x</span> (Doğru şık: <strong>B</strong>).`
+        ]
+      },
+      {
+        num: 12,
+        topic: 'Wronskian & Temel Çözüm Kümesi',
+        prompt: `Wronskian determinantına göre aşağıdakilerden hangisi <span class="eq-block">y''' &minus; 3y' + 2y = 0</span> diferansiyel denkleminin temel çözüm kümesini <strong>oluşturmaz</strong>?`,
+        options: [
+          `{e<sup>x</sup> + xe<sup>x</sup>, &nbsp; xe<sup>x</sup> + e<sup>&minus;2x</sup>, &nbsp; e<sup>x</sup> &minus; e<sup>&minus;2x</sup>}`,
+          `{e<sup>x</sup>, &nbsp; xe<sup>x</sup> + e<sup>&minus;2x</sup>, &nbsp; e<sup>&minus;2x</sup>}`,
+          `{e<sup>x</sup> + e<sup>&minus;2x</sup>, &nbsp; xe<sup>x</sup>, &nbsp; e<sup>&minus;2x</sup>}`,
+          `{e<sup>x</sup>, &nbsp; xe<sup>x</sup>, &nbsp; e<sup>&minus;2x</sup>}`,
+          `{e<sup>x</sup> + xe<sup>x</sup>, &nbsp; xe<sup>x</sup> + e<sup>&minus;2x</sup>, &nbsp; e<sup>x</sup> + e<sup>&minus;2x</sup>}`
+        ],
+        correct: 0,
+        hint: `A şıkkına dikkat: 1. fonksiyondan 2. fonksiyonu çıkar: (eˣ + xeˣ) - (xeˣ + e⁻²ˣ) = eˣ - e⁻²ˣ = tam olarak 3. fonksiyon! Yani lineer bağımlı (W = 0).`,
+        steps: [
+          `Karakteristik denklem <span class="math">r<sup>3</sup> &minus; 3r + 2 = (r &minus; 1)<sup>2</sup>(r + 2) = 0</span> &rArr; temel taban <span class="math">{e<sup>x</sup>, xe<sup>x</sup>, e<sup>&minus;2x</sup>}</span>.`,
+          `A şıkkındaki üç fonksiyonu kontrol et: <span class="math">f<sub>1</sub> = e<sup>x</sup> + xe<sup>x</sup></span>, <span class="math">f<sub>2</sub> = xe<sup>x</sup> + e<sup>&minus;2x</sup></span>, <span class="math">f<sub>3</sub> = e<sup>x</sup> &minus; e<sup>&minus;2x</sup></span>.`,
+          `<span class="hl-key">f<sub>1</sub> &minus; f<sub>2</sub> = (e<sup>x</sup> + xe<sup>x</sup>) &minus; (xe<sup>x</sup> + e<sup>&minus;2x</sup>) = e<sup>x</sup> &minus; e<sup>&minus;2x</sup> = f<sub>3</sub></span>!`,
+          `Biri diğer ikisinin farkı olduğundan lineer bağımlıdırlar (<span class="math">W = 0</span>) &rArr; <span class="hl-ok">A şıkkı temel küme oluşturmaz</span> (Doğru şık: <strong>A</strong>).`
+        ]
+      },
+      {
+        num: 13,
+        topic: 'İntegrasyon Çarpanından P(x)',
+        prompt: `<span class="eq-block">${F('dy', 'dx')} + P(x)y = csc x + tan x</span> lineer diferansiyel denkleminin integrasyon çarpanı <span class="math">&lambda; = cos x + sin x</span> olarak verildiğine göre <span class="math">P(x)</span> fonksiyonu aşağıdakilerden hangisidir?`,
+        options: [
+          `P(x) = ${F('sin x &minus; cos x', 'cos x + sin x')}`,
+          `P(x) = ${F('tan x + csc x', 'sin x + cos x')}`,
+          `P(x) = ${F('&minus;sin x + cos x', 'cos x + sin x')}`,
+          `P(x) = ${F('sin x + cos x', 'csc x + tan x')}`,
+          `P(x) = ${F('&minus;tan x + sin x', 'cos x + sin x')}`
+        ],
+        correct: 2,
+        hint: `Bedava 5 puan! λ = e^(∫P dx) olduğundan her zaman P(x) = λ'(x) / λ(x)! (cos x + sin x)'in türevi = -sin x + cos x.`,
+        steps: [
+          `Lineer denklemde <span class="math">&lambda;(x) = e<sup>&int;P(x)dx</sup> &rArr; </span><span class="hl-key">P(x) = &lambda;'(x) / &lambda;(x)</span> (sağ taraftaki csc x + tan x'e hiç bakma!).`,
+          `Türev al: <span class="math">&lambda;'(x) = (cos x + sin x)' = &minus;sin x + cos x</span>.`,
+          `Oranla: <span class="hl-ok">P(x) = ${F('&minus;sin x + cos x', 'cos x + sin x')}</span> (Doğru şık: <strong>C</strong>).`
+        ]
+      },
+      {
+        num: 14,
+        topic: 'Riccati & İntegrasyon Çarpanı',
+        prompt: `<span class="eq-block">y' = &minus;y<sup>2</sup> + ${F('2', 'x<sup>2</sup>')}</span> Riccati diferansiyel denkleminin bir özel çözümü <span class="math">y<sub>1</sub> = ${F('2', 'x')}</span> olarak veriliyor. Uygun dönüşümle elde edilen lineer diferansiyel denklemi çözmek için kullanılan integrasyon çarpanı <span class="math">&mu;(x)</span> hangisidir?`,
+        options: [
+          `&mu;(x) = x<sup>4</sup>`,
+          `&mu;(x) = ${F('1', 'x<sup>2</sup>')}`,
+          `&mu;(x) = e<sup>&minus;4/x</sup>`,
+          `&mu;(x) = x<sup>&minus;4</sup>`,
+          `&mu;(x) = x<sup>2</sup>`
+        ],
+        correct: 3,
+        hint: `Riccati genel dönüşüm formülü: y' = P y² + Q y + R için u' + [2Py₁ + Q]u = -P. Burada P = -1, Q = 0, y₁ = 2/x ⇒ u' - (4/x)u = 1 ⇒ μ(x) = x⁻⁴!`,
+        steps: [
+          `<span class="math">y = y<sub>1</sub> + ${F('1', 'u')} = ${F('2', 'x')} + ${F('1', 'u')}</span> dönüşümüyle elde edilen lineer denklem: <span class="math">u' + [2P(x)y<sub>1</sub> + Q(x)]u = &minus;P(x)</span>.`,
+          `Denklemde <span class="math">P(x) = &minus;1</span>, <span class="math">Q(x) = 0</span>, <span class="math">y<sub>1</sub> = ${F('2', 'x')}</span> &rArr; <span class="math">2(&minus;1)(${F('2', 'x')}) = &minus;${F('4', 'x')}</span>.`,
+          `Lineer denklem: <span class="hl-key">u' &minus; ${F('4', 'x')}u = 1</span>.`,
+          `İntegrasyon çarpanı: <span class="math">&mu;(x) = e<sup>&int;(&minus;4/x)dx</sup> = e<sup>&minus;4 ln x</sup> = </span><span class="hl-ok">x<sup>&minus;4</sup></span> (Doğru şık: <strong>D</strong>).`
+        ]
+      },
+      {
+        num: 15,
+        topic: 'Soyut Bernoulli & İnt. Çarpanı',
+        prompt: `<span class="math">m(x) &gt; 0</span> türevlenebilir ve sabit olmayan bir fonksiyon olsun. <span class="eq-block">[m(x)]<sup>2</sup>y' + 2m(x)m'(x)y = [m(x)]<sup>3</sup>y<sup>5/3</sup></span> Bernoulli diferansiyel denklemini lineere dönüştüren <span class="math">u</span> dönüşümü ve oluşan lineer denklemin integrasyon çarpanı <span class="math">&lambda;(x)</span> hangisinde doğru verilmiştir?`,
+        options: [
+          `u = y<sup>&minus;2/3</sup>, &nbsp; &lambda;(x) = [m(x)]<sup>&minus;2/3</sup>`,
+          `u = y<sup>&minus;2/3</sup>, &nbsp; &lambda;(x) = [m(x)]<sup>&minus;4/3</sup>`,
+          `u = y<sup>2/3</sup>, &nbsp; &lambda;(x) = [m(x)]<sup>2</sup>`,
+          `u = y<sup>&minus;2/3</sup>, &nbsp; &lambda;(x) = [m(x)]<sup>4/3</sup>`,
+          `u = y<sup>&minus;5/3</sup>, &nbsp; &lambda;(x) = [m(x)]<sup>&minus;10/3</sup>`
+        ],
+        correct: 1,
+        hint: `n = 5/3 ⇒ 1 - n = -2/3 ⇒ u = y^(-2/3)! Her yeri m²'ye bölünce P(x) = 2m'/m olur; (1-n) ile çarpınca (-4/3)(m'/m) ⇒ λ(x) = [m(x)]^(-4/3)!`,
+        steps: [
+          `Her yeri <span class="math">[m(x)]<sup>2</sup></span>'ye böl: <span class="math">y' + 2${F('m\'(x)', 'm(x)')}y = m(x)y<sup>5/3</sup></span> (<span class="math">n = 5/3</span>).`,
+          `Bernoulli dönüşümü: <span class="hl-key">u = y<sup>1 &minus; n</sup> = y<sup>1 &minus; 5/3</sup> = y<sup>&minus;2/3</sup></span>.`,
+          `Ortadaki katsayıyı <span class="math">(1 &minus; n) = &minus;2/3</span> ile çarp: <span class="math">u' &minus; ${F('4', '3')}${F('m\'(x)', 'm(x)')}u = &minus;${F('2', '3')}m(x)</span>.`,
+          `İntegrasyon çarpanı: <span class="math">&lambda;(x) = e<sup>&minus;(4/3) ln m(x)</sup> = </span><span class="hl-ok">[m(x)]<sup>&minus;4/3</sup></span> (Doğru şık: <strong>B</strong>).`
+        ]
+      },
+      {
+        num: 16,
+        topic: 'Laplace İntegrali (t·f(t) Özelliği)',
+        prompt: `<span class="eq-block">I(s) = &int;<sub>0</sub><sup>&infin;</sup> e<sup>&minus;(2+s)t</sup> t sin(3t) dt, &nbsp;&nbsp; (s &gt; &minus;2)</span> integralinin değeri aşağıdakilerden hangisidir?`,
+        options: [
+          `I(s) = ${F('3', '(s + 2)<sup>2</sup> + 9')}`,
+          `I(s) = ${F('6', '((s + 2)<sup>2</sup> + 9)<sup>2</sup>')}`,
+          `I(s) = ${F('6(s + 2)', '((s + 2)<sup>2</sup> + 9)<sup>2</sup>')}`,
+          `I(s) = ${F('3(s + 2)', '((s + 2)<sup>2</sup> + 9)<sup>2</sup>')}`,
+          `I(s) = ${F('6(s &minus; 2)', '((s &minus; 2)<sup>2</sup> + 9)<sup>2</sup>')}`
+        ],
+        correct: 2,
+        hint: `I(s) = L{t sin 3t}|_{p = s+2}! Önce L{sin 3t} = 3/(p²+9), sonra -d/dp al: -(-3·2p)/(p²+9)² = 6p/(p²+9)², en son p = s+2 yaz!`,
+        steps: [
+          `İntegral doğrudan <span class="math"><i>L</i>{t sin(3t)}</span> dönüşümünün <span class="hl-key">p = s + 2</span> noktasındaki değeridir.`,
+          `<span class="math"><i>L</i>{sin 3t} = ${F('3', 'p<sup>2</sup> + 9')}</span>. <span class="math">t</span> çarpanı kuralı: <span class="math"><i>L</i>{t f(t)} = &minus;${F('d', 'dp')}F(p)</span>.`,
+          `Türev al: <span class="math">&minus;${F('d', 'dp')}(${F('3', 'p<sup>2</sup> + 9')}) = &minus;${F('&minus;3(2p)', '(p<sup>2</sup> + 9)<sup>2</sup>')} = ${F('6p', '(p<sup>2</sup> + 9)<sup>2</sup>')}</span>.`,
+          `<span class="math">p = s + 2</span> yerine koy: <span class="hl-ok">I(s) = ${F('6(s + 2)', '((s + 2)<sup>2</sup> + 9)<sup>2</sup>')}</span> (Doğru şık: <strong>C</strong>).`
+        ]
+      },
+      {
+        num: 17,
+        topic: 'Kuvvet Serisi (Katsayı Sıralaması)',
+        prompt: `<span class="eq-block">y'' + xy' + 2y = 0, &nbsp;&nbsp; y(0) = 1, &nbsp;&nbsp; y'(0) = 3</span> başlangıç değer probleminin <span class="math">x<sub>0</sub> = 0</span> civarındaki kuvvet serisi çözümü <span class="math">y(x) = &sum;<sub>n=0</sub><sup>&infin;</sup> a<sub>n</sub>x<sup>n</sup></span> olarak veriliyor. Katsayılar hakkındaki ifadelerden hangisi <strong>yanlıştır</strong>?`,
+        options: [
+          `a<sub>3</sub> &lt; a<sub>2</sub> &lt; 0`,
+          `0 &lt; a<sub>4</sub> &lt; a<sub>5</sub>`,
+          `|a<sub>7</sub>| &lt; |a<sub>5</sub>| &lt; |a<sub>3</sub>|`,
+          `|a<sub>6</sub>| &lt; |a<sub>4</sub>| &lt; |a<sub>2</sub>|`,
+          `a<sub>7</sub> &lt; a<sub>6</sub> &lt; 0`
+        ],
+        correct: 4,
+        hint: `Rekürans a_{n+2} = -a_n / (n+1) çıkar! a₆ = -1/15 ve a₇ = -1/16. Negatif sayılarda dikkat: -1/15 daha KÜÇÜKTÜR (-0.0667 < -0.0625), yani a₆ < a₇ < 0!`,
+        steps: [
+          `<span class="math">x<sup>n</sup></span> katsayısını sıfırla: <span class="math">(n+2)(n+1)a<sub>n+2</sub> + (n+2)a<sub>n</sub> = 0 &rArr; </span><span class="hl-key">a<sub>n+2</sub> = &minus;${F('a<sub>n</sub>', 'n + 1')}</span>.`,
+          `Çift indisler (<span class="math">a<sub>0</sub> = 1</span>): <span class="math">a<sub>2</sub> = &minus;1</span>, <span class="math">a<sub>4</sub> = ${F('1', '3')}</span>, <span class="math">a<sub>6</sub> = &minus;${F('1', '15')}</span>.`,
+          `Tek indisler (<span class="math">a<sub>1</sub> = 3</span>): <span class="math">a<sub>3</sub> = &minus;${F('3', '2')}</span>, <span class="math">a<sub>5</sub> = ${F('3', '8')}</span>, <span class="math">a<sub>7</sub> = &minus;${F('3', '48')} = &minus;${F('1', '16')}</span>.`,
+          `Karşılaştır: <span class="math">&minus;${F('1', '15')} &lt; &minus;${F('1', '16')} &lt; 0</span> yani <span class="math">a<sub>6</sub> &lt; a<sub>7</sub> &lt; 0</span> olur.`,
+          `Bu nedenle <span class="hl-ok">a<sub>7</sub> &lt; a<sub>6</sub> &lt; 0 ifadesi YANLIŞTIR</span> (Doğru şık: <strong>E</strong>).`
+        ]
+      },
+      {
+        num: 18,
+        topic: 'Ters Laplace (Tam Kare)',
+        prompt: `<span class="math"><i>L</i>{y(t)} = Y(s)</span> ve <span class="eq-block">Y(s) = ${F('2s + 7', 's<sup>2</sup> + 4s + 13')}</span> verildiğine göre <span class="math">y(t)</span> fonksiyonu aşağıdakilerden hangisidir?`,
+        options: [
+          `y(t) = e<sup>&minus;2t</sup>(2 cos 3t + sin 3t)`,
+          `y(t) = e<sup>2t</sup>(2 cos 3t + sin 3t)`,
+          `y(t) = e<sup>&minus;2t</sup>(cos 3t + 2 sin 3t)`,
+          `y(t) = e<sup>&minus;2t</sup>(2 cos 3t + 3 sin 3t)`,
+          `y(t) = e<sup>&minus;2t</sup>(2 cos 2t + sin 2t)`
+        ],
+        correct: 0,
+        hint: `Payda: (s+2)² + 3² → e⁻²ᵗ ve 3t! Pay: 2s + 7 = 2(s+2) + 3. Artan sayı 3, b = 3 ⇒ 3/3 = 1 sin(3t)!`,
+        steps: [
+          `Paydayı tam kare yap: <span class="math">s<sup>2</sup> + 4s + 13 = (s + 2)<sup>2</sup> + 3<sup>2</sup></span> &rArr; üs <span class="hl-key">e<sup>&minus;2t</sup></span>, açı <span class="hl-key">3t</span>.`,
+          `Payı <span class="math">(s + 2)</span> cinsinden yaz: <span class="math">2s + 7 = 2(s + 2) + 3</span>.`,
+          `Parçala: <span class="math">2·${F('s + 2', '(s+2)<sup>2</sup> + 3<sup>2</sup>')} + 1·${F('3', '(s+2)<sup>2</sup> + 3<sup>2</sup>')}</span> (artan 3 sayısı b = 3'e bölünür: 3/3 = 1).`,
+          `Ters Laplace: <span class="hl-ok">y(t) = e<sup>&minus;2t</sup>(2 cos 3t + sin 3t)</span> (Doğru şık: <strong>A</strong>).`
+        ]
+      },
+      {
+        num: 19,
+        topic: 'D Operatörlü Sistem (Determinant)',
+        prompt: `<span class="math">D = d/dt</span> olmak üzere <span class="eq-block">Dx + (D + 1)y = 0, &nbsp;&nbsp;&nbsp; (D &minus; 1)x + Dy = 0</span> diferansiyel denklem sistemi için aşağıdaki ifadelerden hangileri <strong>doğrudur</strong>?<br><br>I. Diferansiyel operatör matrisinin determinantı sıfırdır.<br>II. Sistemin genel çözümü bir keyfi sabit içerir.<br>III. Sistemin yalnızca aşikar çözümü (x(t), y(t)) = (0, 0) vardır.<br>IV. x(t) = t + c<sub>1</sub> sistemin x(t) için bir çözümüdür.`,
+        options: [
+          'Yalnız I',
+          'II ve IV',
+          'I, II ve IV',
+          'I ve III',
+          'Yalnız III'
+        ],
+        correct: 4,
+        hint: `Determinantı hesapla: D·D - (D+1)(D-1) = D² - (D² - 1) = +1 ≠ 0! Determinant 0 değil, sabit 1 çıktığı için 1·x = 0 ⇒ x = 0 ve y = 0 (sadece aşikar çözüm)!`,
+        steps: [
+          `Operatör matrisinin determinantı: <span class="math">&Delta; = D·D &minus; (D + 1)(D &minus; 1) = D<sup>2</sup> &minus; (D<sup>2</sup> &minus; 1) = </span><span class="hl-key">+1 &ne; 0</span>.`,
+          `I. ifade ("determinant sıfırdır") <b>YANLIŞTIR</b>.`,
+          `Yok etme sonucu <span class="math">1·x(t) = 0 &rArr; x(t) = 0</span> ve <span class="math">1·y(t) = 0 &rArr; y(t) = 0</span> gelir (keyfi sabit yoktur).`,
+          `Dolayısıyla II ve IV yanlış, yalnızca <span class="hl-ok">III doğrudur</span> (Doğru şık: <strong>E</strong>).`
+        ]
+      },
+      {
+        num: 20,
+        topic: 'Kuvvet Serisi (Rekürans & Kapalı Çözüm)',
+        prompt: `<span class="eq-block">(1 + x<sup>2</sup>)y'' + 2xy' &minus; 2y = 0, &nbsp;&nbsp; y(0) = 1, &nbsp;&nbsp; y'(0) = 0</span> başlangıç değer problemi <span class="math">x<sub>0</sub> = 0</span> adi noktası civarında <span class="math">y = &sum;<sub>n=0</sub><sup>&infin;</sup> a<sub>n</sub>x<sup>n</sup></span> kuvvet serisi ile çözülüyor. Yineleme bağıntısı ve çözüm hangisidir?`,
+        options: [
+          `a<sub>n+2</sub> = &minus;${F('n &minus; 1', 'n + 1')}a<sub>n</sub>, &nbsp; n &ge; 0, &nbsp;&nbsp; y = 1 + x<sup>2</sup>`,
+          `a<sub>n+2</sub> = ${F('n &minus; 1', 'n + 1')}a<sub>n</sub>, &nbsp; n &ge; 0, &nbsp;&nbsp; y = 1 + x arctan x`,
+          `a<sub>n</sub> = ${F('a<sub>n&minus;2</sub> &minus; (n &minus; 1)a<sub>n&minus;1</sub>', 'n(n &minus; 1)')}, &nbsp; n &ge; 2, &nbsp;&nbsp; y = 1 + x arctan x`,
+          `a<sub>n+2</sub> = &minus;${F('n &minus; 1', 'n + 1')}a<sub>n</sub>, &nbsp; n &ge; 0, &nbsp;&nbsp; y = 1 + x arctan x`,
+          `a<sub>n+2</sub> = &minus;${F('n &minus; 1', 'n + 1')}a<sub>n</sub>, &nbsp; n &ge; 2, &nbsp;&nbsp; y = 1 + ln(1 + x<sup>2</sup>)`
+        ],
+        correct: 3,
+        hint: `xⁿ katsayısı: (n+2)(n+1)a_{n+2} + (n²+n-2)aₙ = 0 ⇒ (n+2) sadeleşir: a_{n+2} = -((n-1)/(n+1))aₙ! n=0 için a₂ = +1, n=2 için a₄ = -1/3, n=4 için a₆ = +1/5 ⇒ 1 + x² - x⁴/3 + x⁶/5 - ... = 1 + x arctan x!`,
+        steps: [
+          `<span class="math">x<sup>n</sup></span> katsayısını sıfırla: <span class="math">(n+2)(n+1)a<sub>n+2</sub> + [n(n&minus;1) + 2n &minus; 2]a<sub>n</sub> = 0</span>.`,
+          `Parantez içi <span class="math">n<sup>2</sup> + n &minus; 2 = (n + 2)(n &minus; 1)</span> olur; <span class="math">(n + 2)</span> sadeleşir: <span class="hl-key">a<sub>n+2</sub> = &minus;${F('n &minus; 1', 'n + 1')}a<sub>n</sub> &nbsp; (n &ge; 0)</span>.`,
+          `<span class="math">a<sub>0</sub> = 1, a<sub>1</sub> = 0</span> koy: <span class="math">a<sub>2</sub> = 1, a<sub>4</sub> = &minus;${F('1', '3')}, a<sub>6</sub> = +${F('1', '5')}, &hellip;</span>.`,
+          `Seriyi tanı: <span class="math">y = 1 + x(x &minus; ${F('x<sup>3</sup>', '3')} + ${F('x<sup>5</sup>', '5')} &minus; &middot;&middot;&middot;) = </span><span class="hl-ok">1 + x arctan x</span> (Doğru şık: <strong>D</strong>).`
+        ]
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      mode: 'study', // 'study' | 'exam' | 'key'
+      idx: 0,
+      studySelected: new Array(20).fill(null),
+      studyElim: Array.from({ length: 20 }, () => new Set()),
+      revealedSteps: 0,
+      examAnswers: new Array(20).fill(null),
+      examElim: Array.from({ length: 20 }, () => new Set()),
+      examFinished: false,
+      examSecondsLeft: 90 * 60,
+      timerHandle: null,
+      reviewFilter: 'wrong',
+      confirmAction: null
+    };
+
+    // DOM refs
+    const btnModeStudy = document.getElementById('btnModeStudy');
+    const btnModeExam = document.getElementById('btnModeExam');
+    const btnModeKey = document.getElementById('btnModeKey');
+    const examSheetHeader = document.getElementById('examSheetHeader');
+    const examAnsweredPill = document.getElementById('examAnsweredPill');
+    const examTimer = document.getElementById('examTimer');
+    const examNavGrid = document.getElementById('examNavGrid');
+    const btnFinishExamTop = document.getElementById('btnFinishExamTop');
+    const btnExitExam = document.getElementById('btnExitExam');
+
+    const practiceNavCard = document.getElementById('practiceNavCard');
+    const studyStats = document.getElementById('studyStats');
+    const studyNavGrid = document.getElementById('studyNavGrid');
+
+    const answerKeyView = document.getElementById('answerKeyView');
+    const answerKeyBody = document.getElementById('answerKeyBody');
+    const btnBackFromKey = document.getElementById('btnBackFromKey');
+
+    const examSummaryView = document.getElementById('examSummaryView');
+    const examScoreVal = document.getElementById('examScoreVal');
+    const examScoreDetail = document.getElementById('examScoreDetail');
+    const examPassBadge = document.getElementById('examPassBadge');
+    const examReviewList = document.getElementById('examReviewList');
+    const btnFilterWrong = document.getElementById('btnFilterWrong');
+    const btnFilterAll = document.getElementById('btnFilterAll');
+    const btnSummaryToStudy = document.getElementById('btnSummaryToStudy');
+    const btnSummaryRetry = document.getElementById('btnSummaryRetry');
+
+    const workspace = document.getElementById('workspace');
+    const qNumBadge = document.getElementById('qNumBadge');
+    const qTopicBadge = document.getElementById('qTopicBadge');
+    const btnToggleHint = document.getElementById('btnToggleHint');
+    const examQNumber = document.getElementById('examQNumber');
+    const hintBox = document.getElementById('hintBox');
+    const qPrompt = document.getElementById('qPrompt');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBanner = document.getElementById('feedbackBanner');
+
+    const practiceActionsRow = document.getElementById('practiceActionsRow');
+    const btnRevealStep = document.getElementById('btnRevealStep');
+    const btnRevealAll = document.getElementById('btnRevealAll');
+    const btnPrevStudy = document.getElementById('btnPrevStudy');
+    const btnNextStudy = document.getElementById('btnNextStudy');
+
+    const examActionsRow = document.getElementById('examActionsRow');
+    const btnExamPrev = document.getElementById('btnExamPrev');
+    const btnExamClear = document.getElementById('btnExamClear');
+    const btnExamNext = document.getElementById('btnExamNext');
+
+    const stepCounter = document.getElementById('stepCounter');
+    const stepsContainer = document.getElementById('stepsContainer');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmBody = document.getElementById('confirmBody');
+    const btnConfirmCancel = document.getElementById('btnConfirmCancel');
+    const btnConfirmOk = document.getElementById('btnConfirmOk');
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.examSecondsLeft = 90 * 60;
+      const tick = () => {
+        const m = Math.floor(state.examSecondsLeft / 60);
+        const s = state.examSecondsLeft % 60;
+        examTimer.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (state.examSecondsLeft <= 0) {
+          stopTimer();
+          finishExam();
+          return;
+        }
+        state.examSecondsLeft -= 1;
+      };
+      tick();
+      state.timerHandle = setInterval(tick, 1000);
+    }
+
+    function renderStudyNav() {
+      let ok = 0, err = 0;
+      studyNavGrid.innerHTML = '';
+      QUESTIONS.forEach((q, i) => {
+        const sel = state.studySelected[i];
+        let cls = 'qnav-btn';
+        if (sel !== null) {
+          if (sel === q.correct) { cls += ' done-ok'; ok += 1; }
+          else { cls += ' done-err'; err += 1; }
+        }
+        if (i === state.idx) cls += ' current';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        b.textContent = String(q.num);
+        b.addEventListener('click', () => {
+          state.idx = i;
+          state.revealedSteps = 0;
+          clearCanvas();
+          renderQuestion();
+        });
+        studyNavGrid.appendChild(b);
+      });
+      studyStats.textContent = `Çözülen: ${ok + err} / 20 • Doğru: ${ok} • Yanlış: ${err}`;
+    }
+
+    function renderExamNav() {
+      const answeredCount = state.examAnswers.filter((a) => a !== null).length;
+      examAnsweredPill.textContent = `İşaretlenen: ${answeredCount} / 20`;
+      examNavGrid.innerHTML = '';
+      QUESTIONS.forEach((q, i) => {
+        let cls = 'qnav-btn';
+        if (state.examAnswers[i] !== null) cls += ' answered';
+        if (i === state.idx) cls += ' current';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        b.textContent = String(q.num);
+        b.addEventListener('click', () => {
+          state.idx = i;
+          renderQuestion();
+        });
+        examNavGrid.appendChild(b);
+      });
+    }
+
+    function renderSteps() {
+      const q = QUESTIONS[state.idx];
+      stepCounter.textContent = `${state.revealedSteps} / ${q.steps.length} adım`;
+      if (state.revealedSteps === 0) {
+        stepsContainer.innerHTML = `<p class="steps-empty">Adım adım çözümü görmek için "Tahtada 1 Adım Aç" veya "Tüm Çözümü Aç" butonuna bas.</p>`;
+        return;
+      }
+      stepsContainer.innerHTML = '';
+      for (let i = 0; i < state.revealedSteps; i++) {
+        const div = document.createElement('div');
+        div.className = 'step-card';
+        div.innerHTML = `<div class="step-label">Adım ${i + 1}</div><div>${q.steps[i]}</div>`;
+        stepsContainer.appendChild(div);
+      }
+    }
+
+    function renderOptions() {
+      const q = QUESTIONS[state.idx];
+      const isExam = state.mode === 'exam';
+      const sel = isExam ? state.examAnswers[state.idx] : state.studySelected[state.idx];
+      const elim = isExam ? state.examElim[state.idx] : state.studyElim[state.idx];
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((optHtml, oi) => {
+        const row = document.createElement('div');
+        let cls = 'opt-row';
+        let lCls = 'opt-letter';
+
+        if (isExam) {
+          if (sel === oi) { cls += ' opt-exam-selected'; lCls += ' exam-sel'; }
+          else if (elim.has(oi)) cls += ' opt-eliminated';
+        } else {
+          if (sel !== null) {
+            if (oi === q.correct) { cls += ' opt-correct'; lCls += ' ok'; }
+            else if (sel === oi) { cls += ' opt-wrong'; lCls += ' err'; }
+            else cls += ' opt-muted';
+          } else if (elim.has(oi)) {
+            cls += ' opt-eliminated';
+          }
+        }
+        row.className = cls;
+
+        const mainBtn = document.createElement('button');
+        mainBtn.type = 'button';
+        mainBtn.className = 'opt-main';
+        mainBtn.innerHTML = `<span class="${lCls}">${LETTERS[oi]}</span><span class="opt-text">${optHtml}</span>`;
+        mainBtn.addEventListener('click', () => handleSelectOption(oi));
+
+        const elimBtn = document.createElement('button');
+        elimBtn.type = 'button';
+        elimBtn.className = `btn-elim${!isExam && sel !== null ? ' hidden' : ''}`;
+        elimBtn.textContent = elim.has(oi) ? 'Geri Al' : 'Ele ✕';
+        elimBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (elim.has(oi)) elim.delete(oi);
+          else elim.add(oi);
+          renderOptions();
+        });
+
+        row.appendChild(mainBtn);
+        row.appendChild(elimBtn);
+        optionsContainer.appendChild(row);
+      });
+    }
+
+    function handleSelectOption(oi) {
+      const q = QUESTIONS[state.idx];
+      if (state.mode === 'exam') {
+        const cur = state.examAnswers[state.idx];
+        state.examAnswers[state.idx] = cur === oi ? null : oi;
+        if (state.examAnswers[state.idx] !== null) state.examElim[state.idx].delete(oi);
+        renderExamNav();
+        renderOptions();
+        return;
+      }
+      state.studySelected[state.idx] = oi;
+      if (oi === q.correct) {
+        feedbackBanner.className = 'feedback feedback-ok';
+        feedbackBanner.textContent = `Doğru! Cevap ${LETTERS[q.correct]} şıkkı.`;
+      } else {
+        feedbackBanner.className = 'feedback feedback-err';
+        feedbackBanner.textContent = `Yanlış (${LETTERS[oi]} işaretledin). Doğru cevap ${LETTERS[q.correct]} — çözüm tahtası açıldı.`;
+        state.revealedSteps = q.steps.length;
+      }
+      renderStudyNav();
+      renderOptions();
+      renderSteps();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.idx];
+      qNumBadge.textContent = `Soru ${q.num} / 20`;
+      qTopicBadge.textContent = q.topic;
+      examQNumber.innerHTML = `<span>Soru ${q.num} / 20</span><span style="font-weight:400;color:#444444;font-size:13px;">5 Puan</span>`;
+      qPrompt.innerHTML = q.prompt;
+      hintBox.innerHTML = q.hint;
+      hintBox.classList.add('hidden');
+      btnToggleHint.textContent = 'Eleme İpucu';
+
+      if (state.mode === 'exam') {
+        examQNumber.classList.remove('hidden');
+        feedbackBanner.classList.add('hidden');
+        btnExamPrev.disabled = state.idx === 0;
+        btnExamPrev.style.opacity = state.idx === 0 ? '0.45' : '1';
+        btnExamNext.innerHTML = state.idx === 19 ? 'Sınavı Bitir &rarr;' : 'Sonraki Soru &rarr;';
+        renderExamNav();
+      } else {
+        examQNumber.classList.add('hidden');
+        const sel = state.studySelected[state.idx];
+        if (sel === null) {
+          feedbackBanner.classList.add('hidden');
+        } else if (sel === q.correct) {
+          feedbackBanner.className = 'feedback feedback-ok';
+          feedbackBanner.textContent = `Doğru! Cevap ${LETTERS[q.correct]} şıkkı.`;
+        } else {
+          feedbackBanner.className = 'feedback feedback-err';
+          feedbackBanner.textContent = `Yanlış (${LETTERS[sel]} işaretledin). Doğru cevap ${LETTERS[q.correct]} — çözüm tahtası açıldı.`;
+        }
+        btnPrevStudy.disabled = state.idx === 0;
+        btnPrevStudy.style.opacity = state.idx === 0 ? '0.45' : '1';
+        btnNextStudy.disabled = state.idx === 19;
+        btnNextStudy.style.opacity = state.idx === 19 ? '0.45' : '1';
+        renderStudyNav();
+        renderSteps();
+      }
+      renderOptions();
+    }
+
+    function renderAnswerKey() {
+      answerKeyBody.innerHTML = '';
+      QUESTIONS.forEach((q, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>Soru ${q.num}</strong></td>
+          <td>${q.topic}</td>
+          <td><strong style="color:#1e6b43;">${LETTERS[q.correct]}</strong></td>
+          <td>${q.options[q.correct]}</td>
+          <td><button class="btn-sec" style="padding:4px 10px;font-size:12px;" type="button">Çözüme Git</button></td>
+        `;
+        tr.querySelector('button').addEventListener('click', () => {
+          state.idx = i;
+          state.revealedSteps = q.steps.length;
+          switchMode('study');
+        });
+        answerKeyBody.appendChild(tr);
+      });
+    }
+
+    function renderReviewList() {
+      examReviewList.innerHTML = '';
+      const rows = QUESTIONS.map((q, i) => {
+        const sel = state.examAnswers[i];
+        const status = sel === null ? 'blank' : (sel === q.correct ? 'ok' : 'err');
+        return { q, i, sel, status };
+      });
+      const shown = state.reviewFilter === 'wrong' ? rows.filter((r) => r.status !== 'ok') : rows;
+      if (shown.length === 0) {
+        examReviewList.innerHTML = `<p style="font-weight:700;color:#1e6b43;">Tebrikler! 20 / 20 tam puan — yanlış veya boş soru yok.</p>`;
+        return;
+      }
+      shown.forEach(({ q, sel, status }) => {
+        const card = document.createElement('div');
+        card.className = `rev-card rev-${status}`;
+        const badge = status === 'ok'
+          ? '<span style="color:#1e6b43;">DOĞRU (+5)</span>'
+          : status === 'blank'
+            ? '<span style="color:#555555;">BOŞ (0)</span>'
+            : '<span style="color:#9b1b30;">YANLIŞ (0)</span>';
+        const userTxt = sel === null ? '<em>Boş bırakıldı</em>' : `<strong>${LETTERS[sel]})</strong> ${q.options[sel]}`;
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px;">
+            <span>Soru ${q.num} &bull; ${q.topic}</span>
+            ${badge}
+          </div>
+          <div style="font-size:15px;margin-bottom:8px;">${q.prompt}</div>
+          <div style="font-size:14px;margin-bottom:4px;">Senin işaretin: ${userTxt}</div>
+          <div style="font-size:14px;color:#1e6b43;">Doğru cevap: <strong>${LETTERS[q.correct]})</strong> ${q.options[q.correct]}</div>
+        `;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-sec';
+        btn.style.marginTop = '10px';
+        btn.textContent = 'Adım Adım Çözümü Gör';
+        const stepsDiv = document.createElement('div');
+        stepsDiv.className = 'hidden';
+        stepsDiv.style.marginTop = '10px';
+        stepsDiv.style.paddingTop = '10px';
+        stepsDiv.style.borderTop = '1px solid #cccccc';
+        stepsDiv.innerHTML = q.steps.map((s, si) => `<div style="margin-bottom:6px;font-size:14px;"><strong>Adım ${si + 1}:</strong> ${s}</div>`).join('');
+        btn.addEventListener('click', () => {
+          const h = stepsDiv.classList.toggle('hidden');
+          btn.textContent = h ? 'Adım Adım Çözümü Gör' : 'Çözümü Gizle';
+        });
+        card.appendChild(btn);
+        card.appendChild(stepsDiv);
+        examReviewList.appendChild(card);
+      });
+    }
+
+    function finishExam() {
+      stopTimer();
+      state.examFinished = true;
+      document.body.classList.remove('exam-only-mode');
+      examSheetHeader.classList.add('hidden');
+      workspace.classList.add('hidden');
+      practiceNavCard.classList.add('hidden');
+      answerKeyView.classList.add('hidden');
+      examSummaryView.classList.remove('hidden');
+
+      let ok = 0, err = 0, blank = 0;
+      QUESTIONS.forEach((q, i) => {
+        const s = state.examAnswers[i];
+        if (s === null) blank += 1;
+        else if (s === q.correct) ok += 1;
+        else err += 1;
+      });
+      const score = ok * 5;
+      const weighted = (20 + 0.40 * score).toFixed(1);
+      examScoreVal.textContent = String(score);
+      examScoreDetail.textContent = `Doğru: ${ok} • Yanlış: ${err} • Boş: ${blank} • Tahmini Dönem Sonu (%40): ${weighted} / 100`;
+      if (score >= 63) {
+        examPassBadge.className = 'pass-badge pass-yes';
+        examPassBadge.textContent = `GEÇTİN! (63+ hedefi sağlandı — ${ok}/20 doğru)`;
+      } else {
+        examPassBadge.className = 'pass-badge pass-no';
+        examPassBadge.textContent = `63 hedefi için ${Math.ceil((63 - score) / 5)} doğru daha gerekiyor (${ok}/20 doğru)`;
+      }
+      state.reviewFilter = 'wrong';
+      btnFilterWrong.classList.add('active');
+      btnFilterAll.classList.remove('active');
+      renderReviewList();
+    }
+
+    function openConfirm(action) {
+      state.confirmAction = action;
+      const answered = state.examAnswers.filter((a) => a !== null).length;
+      if (action === 'finish') {
+        confirmTitle.textContent = 'Sınavı Bitir ve Değerlendir';
+        confirmBody.textContent = answered < 20
+          ? `${answered} / 20 soru işaretlendi, ${20 - answered} soru boş. Sınavı şimdi bitirip puanını görmek istiyor musun?`
+          : `Tüm 20 soru işaretlendi. Sınavı bitirip değerlendirme raporunu görmek istiyor musun?`;
+        btnConfirmOk.textContent = 'Bitir ve Değerlendir';
+      } else {
+        confirmTitle.textContent = 'Sınavdan Çık';
+        confirmBody.textContent = 'Devam eden sınav kapatılıp Soru & Çözüm görünümüne dönülecek. Emin misin?';
+        btnConfirmOk.textContent = 'Soru & Çözümlere Dön';
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      btnModeStudy.classList.toggle('active', newMode === 'study');
+      btnModeExam.classList.toggle('active', newMode === 'exam');
+      btnModeKey.classList.toggle('active', newMode === 'key');
+
+      examSummaryView.classList.add('hidden');
+      answerKeyView.classList.add('hidden');
+
+      if (newMode === 'exam') {
+        state.idx = 0;
+        state.examFinished = false;
+        state.examAnswers = new Array(20).fill(null);
+        state.examElim = Array.from({ length: 20 }, () => new Set());
+        document.body.classList.add('exam-only-mode');
+        examSheetHeader.classList.remove('hidden');
+        workspace.classList.remove('hidden');
+        practiceActionsRow.classList.add('hidden');
+        examActionsRow.classList.remove('hidden');
+        startTimer();
+        renderQuestion();
+      } else if (newMode === 'key') {
+        stopTimer();
+        document.body.classList.remove('exam-only-mode');
+        examSheetHeader.classList.add('hidden');
+        practiceNavCard.classList.add('hidden');
+        workspace.classList.add('hidden');
+        answerKeyView.classList.remove('hidden');
+        renderAnswerKey();
+      } else {
+        stopTimer();
+        document.body.classList.remove('exam-only-mode');
+        examSheetHeader.classList.add('hidden');
+        practiceNavCard.classList.remove('hidden');
+        workspace.classList.remove('hidden');
+        practiceActionsRow.classList.remove('hidden');
+        examActionsRow.classList.add('hidden');
+        renderQuestion();
+        setTimeout(resizeCanvas, 50);
+      }
+    }
+
+    // Event listeners
+    btnModeStudy.addEventListener('click', () => switchMode('study'));
+    btnModeExam.addEventListener('click', () => switchMode('exam'));
+    btnModeKey.addEventListener('click', () => switchMode('key'));
+    btnBackFromKey.addEventListener('click', () => switchMode('study'));
+
+    btnToggleHint.addEventListener('click', () => {
+      const h = hintBox.classList.toggle('hidden');
+      btnToggleHint.textContent = h ? 'Eleme İpucu' : 'İpucunu Gizle';
+    });
+
+    btnRevealStep.addEventListener('click', () => {
+      const total = QUESTIONS[state.idx].steps.length;
+      if (state.revealedSteps < total) {
+        state.revealedSteps += 1;
+        renderSteps();
+      }
+    });
+    btnRevealAll.addEventListener('click', () => {
+      state.revealedSteps = QUESTIONS[state.idx].steps.length;
+      renderSteps();
+    });
+
+    btnPrevStudy.addEventListener('click', () => {
+      if (state.idx > 0) {
+        state.idx -= 1;
+        state.revealedSteps = 0;
+        clearCanvas();
+        renderQuestion();
+      }
+    });
+    btnNextStudy.addEventListener('click', () => {
+      if (state.idx < 19) {
+        state.idx += 1;
+        state.revealedSteps = 0;
+        clearCanvas();
+        renderQuestion();
+      }
+    });
+
+    btnExamPrev.addEventListener('click', () => {
+      if (state.idx > 0) { state.idx -= 1; renderQuestion(); }
+    });
+    btnExamNext.addEventListener('click', () => {
+      if (state.idx === 19) openConfirm('finish');
+      else { state.idx += 1; renderQuestion(); }
+    });
+    btnExamClear.addEventListener('click', () => {
+      state.examAnswers[state.idx] = null;
+      renderExamNav();
+      renderOptions();
+    });
+
+    btnFinishExamTop.addEventListener('click', () => openConfirm('finish'));
+    btnExitExam.addEventListener('click', () => openConfirm('exit'));
+    btnConfirmCancel.addEventListener('click', () => confirmModal.classList.add('hidden'));
+    btnConfirmOk.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      if (state.confirmAction === 'finish') finishExam();
+      else switchMode('study');
+    });
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) confirmModal.classList.add('hidden');
+    });
+
+    btnFilterWrong.addEventListener('click', () => {
+      state.reviewFilter = 'wrong';
+      btnFilterWrong.classList.add('active');
+      btnFilterAll.classList.remove('active');
+      renderReviewList();
+    });
+    btnFilterAll.addEventListener('click', () => {
+      state.reviewFilter = 'all';
+      btnFilterAll.classList.add('active');
+      btnFilterWrong.classList.remove('active');
+      renderReviewList();
+    });
+    btnSummaryToStudy.addEventListener('click', () => switchMode('study'));
+    btnSummaryRetry.addEventListener('click', () => switchMode('exam'));
+
+    // Scratchpad
+    const canvas = document.getElementById('scratchpad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false, penColor = '#000000', eraser = false;
+    function resizeCanvas() {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(r.width * dpr);
+      canvas.height = Math.floor(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      const p = e.touches ? e.touches[0] : e;
+      return { x: p.clientX - r.left, y: p.clientY - r.top };
+    }
+    function startDraw(e) {
+      drawing = true;
+      const p = getPt(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPt(e);
+      ctx.globalCompositeOperation = eraser ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = eraser ? 18 : 2.2;
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    function endDraw() { drawing = false; ctx.closePath(); }
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    document.querySelectorAll('.pad-color').forEach((b) => {
+      b.addEventListener('click', () => {
+        eraser = false;
+        penColor = b.dataset.color;
+        document.querySelectorAll('.pad-color').forEach((x) => x.classList.remove('selected'));
+        b.classList.add('selected');
+        document.getElementById('btnPadEraser').classList.remove('active');
+      });
+    });
+    document.getElementById('btnPadEraser').addEventListener('click', () => {
+      eraser = !eraser;
+      document.getElementById('btnPadEraser').classList.toggle('active', eraser);
+    });
+    document.getElementById('btnPadClear').addEventListener('click', clearCanvas);
+    window.addEventListener('resize', resizeCanvas);
+
+    // Init
+    renderQuestion();
+    window.addEventListener('load', resizeCanvas);
+    setTimeout(resizeCanvas, 50);
+  </script>
+</body>
+</html>
